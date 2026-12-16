@@ -1,0 +1,195 @@
+@font-face {
+    font-family: "Open Sans";
+    src: url("../assets/fonts/OpenSans-Variable.ttf") format("truetype");
+    font-weight: 300 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "UTM Hanzel";
+    src: url("../assets/fonts/UTM-Hanzel.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Font chính cho toàn trang */
+:root {
+    --gold: #d7b659;
+    --dark: #0b0805;
+    --ink: #1d1d1b;
+    --bs-body-font-family: "Open Sans", system-ui, sans-serif;
+}
+
+/* Font phụ: chỉ dùng khi gắn class */
+.font-hanzel {
+    font-family: "UTM Hanzel", "Open Sans", serif;
+    font-weight: 400;
+}
+
+/* Nút chuyển slide: thu nhỏ lại, đặt giữa chiều cao banner */
+.carousel-control-prev,
+.carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    padding: 0 5rem;
+    opacity: 1;
+    transform: translateY(-50%);
+}
+
+/* Vòng tròn viền vàng, mũi tên vàng */
+.carousel-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--gold);
+    font-size: 1.4rem;
+    transition: 0.2s;
+}
+
+/* Di chuột: đổi thành nền vàng, mũi tên tối */
+.carousel-control-prev:hover .carousel-arrow,
+.carousel-control-next:hover .carousel-arrow {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.welcome {
+    position: relative;
+    z-index: 5;
+    background: var(--gold, #d9b655);
+    padding: 90px 0;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -40px; /* kéo lên đè vào ảnh, bằng đúng height bên dưới */
+    height: 40px;
+    background: url("../assets/img/bg/Layer-27.png") center bottom / 100% 100%
+        no-repeat;
+    pointer-events: none;
+}
+
+.welcome__sub {
+    font-size: 30.2px;
+}
+
+.welcome__title {
+    font-size: 36.1px;
+}
+
+.welcome__text {
+    max-width: 340px;
+}
+
+.room-card {
+    position: relative; /* làm khung cha cho tiêu đề absolute */
+    display: block; /* để thẻ a hoạt động như một khối */
+    text-decoration: none;
+}
+
+.room-card__img img {
+    display: block;
+    width: 100%;
+    height: auto; /* giữ đúng tỉ lệ ảnh, không méo */
+}
+
+.room-card__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9%;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1rem, 1.6vw, 1.5rem); /* tự co theo màn hình */
+    color: var(--gold);
+    z-index: 1;
+}
+
+/* Footer */
+.footer {
+    background:
+        linear-gradient(rgba(20, 20, 20, 0.82), rgba(20, 20, 20, 0.82)),
+        url("../assets/img/bg/footer-bg.png") center / cover no-repeat;
+}
+.footer a {
+    color: inherit;
+    text-decoration: none;
+}
+.footer a:hover {
+    color: var(--gold);
+}
+
+.footer-heading {
+    color: var(--gold);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+}
+.social-icon:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+}
+
+/* Điện thoại */
+@media (max-width: 992px) {
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+        padding: 0 0.5rem;
+    }
+
+    .welcome {
+        padding: 50px 0;
+    }
+    .welcome__title {
+        font-size: 1.75rem;
+    }
+    .welcome__text {
+        margin-inline: 0; /* laptop: sát lề trái */
+        max-width: none; /* hoặc giữ 340px nếu muốn */
+        text-align: center; /* chỉ justify ở laptop nếu bạn thích */
+    }
+
+    /* Thẻ phòng không quá to khi xếp dọc */
+    .room-card {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+}
+
+/* Laptop */
+@media (min-width: 992px) {
+    .welcome {
+        padding: 90px 0;
+    }
+    .welcome__title {
+        font-size: 2.25rem;
+    }
+}
