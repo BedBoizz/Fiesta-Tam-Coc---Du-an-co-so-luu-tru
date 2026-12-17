@@ -23,7 +23,170 @@
         <link rel="stylesheet" href="./css/custom.css" />
     </head>
     <body>
-        <div id="carouselExample" class="carousel slide">
+        <header class="site-header">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container pt-4">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="index.html">
+                        <img
+                            src="assets/img/logo/logo.png"
+                            alt="Cozynibi Hotel"
+                        />
+                    </a>
+
+                    <!-- Nút mở menu (chỉ hiện trên điện thoại/tablet) -->
+                    <button
+                        class="navbar-toggler border-0 fs-1 p-0"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#mainMenu"
+                        aria-controls="mainMenu"
+                        aria-label="Mở menu"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <!-- Menu: trên laptop là thanh ngang, trên điện thoại là ô trượt ra -->
+                    <div
+                        class="offcanvas-lg offcanvas-end"
+                        tabindex="-1"
+                        id="mainMenu"
+                        aria-labelledby="mainMenuLabel"
+                    >
+                        <div class="offcanvas-header">
+                            <h5
+                                class="offcanvas-title font-hanzel"
+                                id="mainMenuLabel"
+                            >
+                                Cozynibi Hotel
+                            </h5>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="offcanvas"
+                                data-bs-target="#mainMenu"
+                                aria-label="Đóng"
+                            ></button>
+                        </div>
+
+                        <div
+                            class="offcanvas-body ms-lg-auto d-lg-flex flex-lg-column align-items-lg-end gap-lg-3"
+                        >
+                            <!-- Hàng trên: Search, ngôn ngữ, Book a room -->
+                            <div
+                                class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mb-4 mb-lg-0"
+                            >
+                                <!-- Ô tìm kiếm -->
+                                <form class="header-search" role="search">
+                                    <input
+                                        type="search"
+                                        class="header-search__input"
+                                        placeholder="Search"
+                                        aria-label="Search"
+                                    />
+                                    <button
+                                        type="submit"
+                                        class="header-search__btn"
+                                        aria-label="Tìm kiếm"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </form>
+
+                                <!-- Chọn ngôn ngữ -->
+                                <div class="dropdown">
+                                    <button
+                                        class="header-lang dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                    >
+                                        <i class="bi bi-globe2"></i> Viet Nam
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="#"
+                                                >Viet Nam</a
+                                            >
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="#"
+                                                >English</a
+                                            >
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <a
+                                    href="booking.html"
+                                    class="btn-book text-center fw-bold ms-3"
+                                    >BOOK A ROOM</a
+                                >
+                            </div>
+
+                            <!-- Hàng dưới: menu chính -->
+                            <ul
+                                class="navbar-nav gap-5 fw-bold gap-lg-1 gap-xl-3 gap-xxl-5"
+                            >
+                                <li class="nav-item">
+                                    <a
+                                        class="nav-link active"
+                                        aria-current="page"
+                                        href="index.html"
+                                        >Home</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="about.html"
+                                        >ABOUT US</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a
+                                        class="nav-link"
+                                        href="accommodation.html"
+                                        >ACCOMMODATION</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="menu.html"
+                                        >MENU</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="tour.html"
+                                        >TOUR TRAVEL</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="service.html"
+                                        >SERVICE</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="news.html"
+                                        >NEWS</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="gallery.html"
+                                        >GALLERY</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="contact.html"
+                                        >CONTACT</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- banner -->
+        <div id="carouselExample" class="hero carousel slide">
             <div class="carousel-inner">
                 <div class="carousel-item active">
                     <img
@@ -75,7 +238,7 @@
         <!-- <div class="paper-edge-top"></div> -->
         <section class="welcome">
             <div class="container">
-                <row class="row align-item-center g-4 pt-5">
+                <row class="row align-item-center g-4">
                     <!-- Cột trái: giới thiệu -->
                     <div class="col-12 col-lg-4 text-center text-lg-start">
                         <p class="welcome__sub m-0">Welcome to</p>
@@ -139,6 +302,386 @@
                         </div>
                     </div>
                 </row>
+            </div>
+        </section>
+
+        <!-- tour -->
+        <section class="tours">
+            <div class="container">
+                <h2 class="section-title font-hanzel">Tours Travel</h2>
+
+                <div class="row g-3 g-lg-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=1" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-1.png"
+                                alt="Bich Dong Pagoda"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=2" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-2.png"
+                                alt="Phat Diem Cathedral"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=3" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-3.png"
+                                alt="Trang An"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=1" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-4.png"
+                                alt="Bich Dong Pagoda"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=2" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-5.png"
+                                alt="Phat Diem Cathedral"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="tour-detail.html?id=3" class="tour-card">
+                            <img
+                                src="assets/img/tours/tour-6.png"
+                                alt="Trang An"
+                            />
+                            <h3 class="tour-card__title">
+                                Bich Dong Pahoga Mua Cave - Phat Diem Cathedral
+                            </h3>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- food services -->
+        <section class="food-services">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Trái: Food Restaurant -->
+                    <div class="col-12 col-lg-6">
+                        <h2 class="block-title font-hanzel">Food Restaurant</h2>
+
+                        <div
+                            id="foodCarousel"
+                            class="carousel slide food-slider"
+                            data-bs-ride="carousel"
+                        >
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img
+                                        src="assets/img/Food/food-1.png"
+                                        class="d-block w-100"
+                                        alt="Lasagne al Forno"
+                                    />
+                                    <p class="food-slider__title font-hanzel">
+                                        Lasagne al Forno
+                                    </p>
+                                </div>
+                                <!-- <div class="carousel-item">
+                                    <img
+                                        src="assets/img/Food/food-2.jpg"
+                                        class="d-block w-100"
+                                        alt="Món 2"
+                                    />
+                                    <p class="food-slider__title font-hanzel">
+                                        Tên món 2
+                                    </p>
+                                </div>
+                                <div class="carousel-item">
+                                    <img
+                                        src="assets/img/Food/food-3.jpg"
+                                        class="d-block w-100"
+                                        alt="Món 3"
+                                    />
+                                    <p class="food-slider__title font-hanzel">
+                                        Tên món 3
+                                    </p>
+                                </div> -->
+                            </div>
+
+                            <!-- 2 mũi tên nhỏ nằm trong thanh dưới -->
+                            <div class="food-slider__nav">
+                                <button
+                                    type="button"
+                                    data-bs-target="#foodCarousel"
+                                    data-bs-slide="prev"
+                                    aria-label="Món trước"
+                                >
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bs-target="#foodCarousel"
+                                    data-bs-slide="next"
+                                    aria-label="Món sau"
+                                >
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phải: Services -->
+                    <div class="col-12 col-lg-6">
+                        <h2 class="block-title font-hanzel">Services</h2>
+
+                        <div class="row g-4">
+                            <div class="col-6">
+                                <a
+                                    href="service.html#massage"
+                                    class="service-box"
+                                >
+                                    <img
+                                        src="assets/img/Service/massage.png"
+                                        alt=""
+                                    />
+                                    <span class="font-hanzel"
+                                        >Massage &amp; Sauna</span
+                                    >
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a
+                                    href="service.html#bar"
+                                    class="service-box is-active"
+                                >
+                                    <img
+                                        src="assets/img/Service/bar.png"
+                                        alt=""
+                                    />
+                                    <span class="font-hanzel">Charles Bar</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a
+                                    href="service.html#wedding"
+                                    class="service-box"
+                                >
+                                    <img
+                                        src="assets/img/Service/wedding.png"
+                                        alt=""
+                                    />
+                                    <span class="font-hanzel">Wedding</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a
+                                    href="service.html#meeting"
+                                    class="service-box"
+                                >
+                                    <img
+                                        src="assets/img/Service/meeting.png"
+                                        alt=""
+                                    />
+                                    <span class="font-hanzel"
+                                        >Meetings &amp; Events</span
+                                    >
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="news">
+            <div class="container">
+                <h2 class="section-title font-hanzel">News Highlights</h2>
+
+                <div class="row g-5 justify-content-center">
+                    <div class="col-12 col-md-4">
+                        <a href="news-detail.html?id=1" class="news-item">
+                            <div class="news-item__img">
+                                <img
+                                    src="assets/img/News/news-1.png"
+                                    alt="World Tourism Day 2019"
+                                />
+                            </div>
+                            <p class="news-item__title">
+                                World Tourism Day 2019: Tourism and Jobs - A
+                                better Future for All
+                            </p>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <a href="news-detail.html?id=2" class="news-item">
+                            <div class="news-item__img">
+                                <img
+                                    src="assets/img/News/news-2.png"
+                                    alt="Louis Vuitton advertisement"
+                                />
+                            </div>
+                            <p class="news-item__title">
+                                Vietnam featured in Louis Vuitton advertisement
+                            </p>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <a href="news-detail.html?id=3" class="news-item">
+                            <div class="news-item__img">
+                                <img
+                                    src="assets/img/News/news-3.png"
+                                    alt="Cuon dap Da Nang"
+                                />
+                            </div>
+                            <p class="news-item__title">
+                                Foodwise: Cuon dap Da Nang and its Ha Noi
+                                brother are must-try dishes
+                            </p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="testimonials__title font-hanzel">What other say?</h2>
+
+                <div
+                    id="testiCarousel"
+                    class="carousel slide"
+                    data-bs-ride="carousel"
+                    data-bs-interval="6000"
+                >
+                    <div class="carousel-inner">
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="row g-4">
+                                <div class="col-12 col-lg-6">
+                                    <article class="testi-card">
+                                        <img
+                                            class="testi-card__quote"
+                                            src="assets/img/Testimonial/quote.png"
+                                            alt=""
+                                        />
+                                        <p class="testi-card__text">
+                                            I was looking for a nice hotel, but
+                                            with various activities when staying
+                                            there. Boy, was I surprised!
+                                            Cozynibi Hotel was anything but
+                                            boring and all the things I did and
+                                            places I visited was well worth it!
+                                        </p>
+                                        <span
+                                            class="testi-card__divider"
+                                            aria-hidden="true"
+                                        ></span>
+                                        <div class="testi-card__author">
+                                            <img
+                                                class="testi-card__avatar"
+                                                src="assets/img/Testimonial/avatar-1.png"
+                                                alt="John Abraham"
+                                            />
+                                            <div>
+                                                <p class="testi-card__name">
+                                                    John Abraham
+                                                </p>
+                                                <p class="testi-card__from">
+                                                    From Germany
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+
+                                <div class="col-12 col-lg-6">
+                                    <article class="testi-card">
+                                        <img
+                                            class="testi-card__quote"
+                                            src="assets/img/Testimonial/quote.png"
+                                            alt=""
+                                        />
+                                        <p class="testi-card__text">
+                                            Nội dung đánh giá thứ hai...
+                                        </p>
+                                        <span
+                                            class="testi-card__divider"
+                                            aria-hidden="true"
+                                        ></span>
+                                        <div class="testi-card__author">
+                                            <img
+                                                class="testi-card__avatar"
+                                                src="assets/img/Testimonial/avatar-2.png"
+                                                alt="John Abraham"
+                                            />
+                                            <div>
+                                                <p class="testi-card__name">
+                                                    John Abraham
+                                                </p>
+                                                <p class="testi-card__from">
+                                                    From Germany
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: copy cấu trúc slide 1, bỏ class "active" -->
+                    </div>
+                </div>
+
+                <!-- Hai mũi tên -->
+                <div class="testi-nav">
+                    <button
+                        type="button"
+                        data-bs-target="#testiCarousel"
+                        data-bs-slide="prev"
+                        aria-label="Trước"
+                    >
+                        <img
+                            src="assets/img/Testimonial/arrow-prev.png"
+                            alt=""
+                        />
+                    </button>
+                    <button
+                        type="button"
+                        data-bs-target="#testiCarousel"
+                        data-bs-slide="next"
+                        aria-label="Sau"
+                    >
+                        <img
+                            src="assets/img/Testimonial/arrow-next.png"
+                            alt=""
+                        />
+                    </button>
+                </div>
             </div>
         </section>
 
