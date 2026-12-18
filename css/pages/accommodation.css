@@ -1,0 +1,234 @@
+/* ===== PageHero: banner đầu trang con ===== */
+.page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 70px 0 90px; /* 90px đáy chừa chỗ cho dải vàng rách trong ảnh */
+    background: url("../../assets/img/Accommodation/Banner.png") center bottom /
+        cover no-repeat;
+    color: #fff;
+}
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: 50.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Laptop: ảnh hiện đủ, không cắt mép rách ở đáy */
+@media (min-width: 992px) {
+    .page-hero {
+        min-height: calc(
+            100vw * 0.27
+        ); /* 0.27 = cao ÷ rộng của ảnh hero, chỉnh theo ảnh thật */
+        background-size: 100% auto;
+        padding: 0;
+    }
+    .page-hero .section-title {
+        margin: 0 auto;
+        transform: translateY(-1.5rem); /* đẩy chữ lên trên dải vàng đáy */
+    }
+}
+
+/* ===== Accommodation ===== */
+.rooms {
+    padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px);
+    background: var(--paper) url("../../assets/img/Accommodation/bg.png");
+    color: var(--ink);
+}
+
+/* Hộp bao: khung viền là ảnh nằm phía sau */
+.rooms__box {
+    --inset: clamp(
+        36px,
+        3.5vw,
+        48px
+    ); /* khoảng khung thụt vào hai bên, bằng chiều rộng mũi tên */
+    position: relative;
+    padding: clamp(24px, 4vw, 60px) 0 clamp(24px, 3vw, 48px);
+}
+.rooms__box::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--inset);
+    background: url("../../assets/img/Accommodation/frame-rooms.png") center /
+        100% 100% no-repeat;
+    pointer-events: none;
+}
+.rooms__box > * {
+    position: relative;
+} /* nội dung nằm trên khung */
+
+/* ----- Phòng đang hiển thị ----- */
+.room-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.room-feature__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+.room-feature__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.room-feature__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--gold);
+}
+.room-feature__title {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+.room-feature__text {
+    margin: 0 0 2rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+/* Read more: gạch chân là ảnh */
+.read-more {
+    position: relative;
+    align-self: flex-start;
+    padding-bottom: 8px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.read-more::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: url("../../assets/img/Accommodation/readmore-line.png") left
+        center / 100% 100% no-repeat;
+}
+
+/* ----- Danh sách phòng ----- */
+.room-thumbs {
+    display: flex;
+    align-items: center;
+    margin-top: clamp(20px, 3vw, 40px);
+}
+.room-thumbs__list {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0 1rem;
+    list-style: none;
+}
+
+.room-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+.room-thumb img {
+    width: 100%;
+    aspect-ratio: 190 / 135;
+    object-fit: cover;
+    border: 3px solid transparent;
+}
+.room-thumb__name {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+.room-thumb__sub {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.room-thumb:hover .room-thumb__name,
+.room-thumb.is-active .room-thumb__name {
+    color: #b8922a;
+}
+
+.room-thumb:hover img {
+    border-color: var(--gold);
+}
+
+/* Mũi tên: ẩn trên điện thoại */
+.room-thumbs__arrow {
+    display: none;
+    flex: 0 0 var(--inset);
+    justify-content: center;
+    color: var(--ink);
+    font-size: 2rem;
+    text-decoration: none;
+}
+.room-thumbs__arrow:hover {
+    color: #b8922a;
+}
+
+/* ----- Tablet ----- */
+@media (min-width: 768px) {
+    .room-thumbs__list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ----- Laptop ----- */
+@media (min-width: 992px) {
+    .room-feature {
+        grid-template-columns: 57.6% 1fr;
+    }
+    .room-feature__media {
+        aspect-ratio: 1015 / 615;
+    }
+    .room-thumbs__arrow {
+        display: flex;
+    }
+}
+
+/* Laptop lớn: ảnh nhỏ và tên nằm cạnh nhau như thiết kế */
+@media (min-width: 1200px) {
+    .room-thumb {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    .room-thumb img {
+        flex: 0 0 46%;
+        width: 46%;
+    }
+}
+
+/* Điện thoại: bỏ khung ảnh để không bị méo */
+@media (max-width: 767.98px) {
+    .rooms__box::before {
+        display: none;
+    }
+    .rooms__box {
+        padding: 0;
+    }
+}

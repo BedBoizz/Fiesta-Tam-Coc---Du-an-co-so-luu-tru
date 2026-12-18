@@ -1,0 +1,32 @@
+/* banner */
+/* Nút chuyển slide: thu nhỏ lại, đặt giữa chiều cao banner */
+.carousel-control-prev,
+.carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    padding: 0 5rem;
+    opacity: 1;
+    transform: translateY(-50%);
+}
+
+/* Vòng tròn viền vàng, mũi tên vàng */
+.carousel-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--gold);
+    font-size: 1.4rem;
+    transition: 0.2s;
+}
+
+/* Di chuột: đổi thành nền vàng, mũi tên tối */
+.carousel-control-prev:hover .carousel-arrow,
+.carousel-control-next:hover .carousel-arrow {
+    background: var(--gold);
+    color: var(--dark);
+}

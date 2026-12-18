@@ -1,0 +1,55 @@
+/* Welcome */
+.welcome {
+    position: relative;
+    z-index: 5;
+    background: var(--gold, #d9b655);
+    padding: 80px 0;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -40px; /* kéo lên đè vào ảnh, bằng đúng height bên dưới */
+    height: 40px;
+    background: url("../../../assets/img/bg/Layer-27.png") center bottom / 100%
+        100% no-repeat;
+    pointer-events: none;
+}
+
+.welcome__sub {
+    font-size: 30.2px;
+}
+
+.welcome__title {
+    font-size: 36.1px;
+}
+
+.welcome__text {
+    max-width: 340px;
+}
+
+.room-card {
+    position: relative; /* làm khung cha cho tiêu đề absolute */
+    display: block; /* để thẻ a hoạt động như một khối */
+    text-decoration: none;
+}
+
+.room-card__img img {
+    display: block;
+    width: 100%;
+    height: auto; /* giữ đúng tỉ lệ ảnh, không méo */
+}
+
+.room-card__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9%;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1rem, 1.6vw, 1.5rem); /* tự co theo màn hình */
+    color: var(--gold);
+    z-index: 1;
+}

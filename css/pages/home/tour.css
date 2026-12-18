@@ -1,0 +1,73 @@
+/* Tours Travel */
+.tours {
+    position: relative;
+    z-index: 6; /* nằm trên khối Welcome */
+    margin-top: -35px; /* kéo lên; tăng số âm để đè nhiều hơn */
+    padding: 130px 0 150px; /* chừa chỗ cho mép rách trên và dưới trong ảnh */
+    background: url("../../../assets/img/tours/tours-bg.png") center bottom /
+        100% 100% no-repeat;
+
+    color: #fff;
+}
+
+/* Tiêu đề section: chữ trắng + gạch vàng */
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    text-transform: uppercase;
+    font-weight: 400;
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../../assets/img/torn-gold-bottom.png") center / 100%
+        100% no-repeat;
+}
+
+/* Thẻ tour */
+.tour-card {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 10px;
+    background: rgba(10, 12, 12, 0.88);
+    color: #fff;
+    text-decoration: none;
+}
+.tour-card img {
+    flex: 0 0 48%;
+    width: 48%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+.tour-card__title {
+    margin: 0;
+    padding-right: 1.5rem; /* tránh chữ đè lên tam giác */
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Tam giác vàng góc dưới bên phải */
+.tour-card::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 22px;
+    height: 22px;
+    background: var(--gold);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    transition: transform 0.2s;
+}
+.tour-card:hover .tour-card__title {
+    color: var(--gold);
+}
+.tour-card:hover::after {
+    transform: scale(1.3);
+}

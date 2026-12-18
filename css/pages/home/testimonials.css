@@ -1,0 +1,101 @@
+/* ===== Testimonials ===== */
+.testimonials {
+    padding: 80px 0 70px;
+    background: var(--paper)
+        url("../../../assets/img/Testimonial/bg-testimonial.png");
+    color: var(--ink);
+}
+
+.testimonials__title {
+    margin: 0 0 2.5rem;
+    text-align: center;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+/* Chừa chỗ phía trên cho dấu ngoặc kép lòi ra khỏi thẻ
+   (carousel-inner có overflow:hidden nên nếu không chừa sẽ bị cắt) */
+.testimonials .carousel-item {
+    padding-top: 40px;
+}
+
+/* Thẻ: khung là ảnh nền */
+.testi-card {
+    position: relative;
+    height: 100%;
+    padding: 3.5rem 3rem 2.5rem;
+    background: url("../../../assets/img/Testimonial/frame.png") center / 100%
+        100% no-repeat;
+}
+
+.testi-card__quote {
+    position: absolute;
+    top: -36px;
+    left: 2.6rem;
+    width: 70px;
+    height: auto;
+}
+
+.testi-card__text {
+    margin: 0 0 2rem;
+    font-size: 0.95rem;
+    line-height: 2.1;
+}
+
+/* Đường kẻ ngang là ảnh */
+.testi-card__divider {
+    display: block;
+    height: 4px;
+    background: url("../../../assets/img/Testimonial/divider.png") center / 100%
+        100% no-repeat;
+}
+
+.testi-card__author {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.testi-card__avatar {
+    flex: none;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%; /* cắt ảnh tròn, bỏ dòng này nếu ảnh đã cắt tròn sẵn */
+    object-fit: cover;
+}
+
+.testi-card__name {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.testi-card__from {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Hai mũi tên */
+.testi-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+.testi-nav button {
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 0;
+}
+.testi-nav img {
+    width: 38px;
+    height: 38px;
+    transition: opacity 0.2s;
+}
+.testi-nav button:hover img {
+    opacity: 0.7;
+}

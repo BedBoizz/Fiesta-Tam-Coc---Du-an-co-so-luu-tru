@@ -1,0 +1,168 @@
+/* ===== PageHero: banner đầu trang con ===== */
+.page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 70px 0 90px; /* 90px đáy chừa chỗ cho dải vàng rách trong ảnh */
+    background: url("../../assets/img/About-us/About/hero-about.jpg") center
+        bottom / cover no-repeat;
+    color: #fff;
+}
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Laptop: ảnh hiện đủ, không cắt mép rách ở đáy */
+@media (min-width: 992px) {
+    .page-hero {
+        min-height: calc(
+            100vw * 0.27
+        ); /* 0.27 = cao ÷ rộng của ảnh hero, chỉnh theo ảnh thật */
+        background-size: 100% auto;
+        padding: 0;
+    }
+    .page-hero .section-title {
+        margin: 0 auto;
+        transform: translateY(-1.5rem); /* đẩy chữ lên trên dải vàng đáy */
+    }
+}
+
+/* ===== About: giới thiệu ===== */
+.about-intro {
+    position: relative;
+    z-index: 2; /* nằm trên banner để mép rách đè lên ảnh */
+    padding: 40px 0 90px;
+    background: var(--gold); /* cùng màu dải vàng ở đáy ảnh banner */
+    color: var(--ink);
+    text-align: center;
+}
+
+.about-intro::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -40px; /* kéo lên đè vào banner, bằng đúng height bên dưới */
+    height: 40px;
+    background: url("../../assets/img/About-us/About/paper.png") center bottom /
+        100% 100% no-repeat;
+    pointer-events: none;
+}
+
+.about-intro__sub {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.about-intro__title {
+    margin: 0 0 2.25rem;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.about-intro__text {
+    max-width: 950px; /* khung chữ hẹp hơn container, như thiết kế */
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 767.98px) {
+    .about-intro {
+        padding: 55px 0 65px;
+    }
+    .about-intro__text {
+        line-height: 1.8;
+    }
+}
+
+/* ===== About: Comfortable Rooms ===== */
+
+.about-feature {
+    padding-bottom: 0;
+    background: var(--gold);
+}
+.about-feature:last-of-type {
+    padding-bottom: 60px;
+}
+
+.about-feature__wrap {
+    position: relative;
+}
+
+.about-feature__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding-bottom: 20px;
+    min-height: 440px; /* điện thoại: ảnh đủ cao để chứa chữ */
+    object-fit: cover; /* cắt hai bên, không méo ảnh */
+    object-position: right center; /* vùng tối nằm bên phải */
+}
+.about-feature--left .about-feature__img {
+    object-position: left center; /* vùng tối nằm bên trái */
+}
+
+/* Ô chữ: luôn đè lên ảnh */
+.about-feature__panel {
+    position: absolute;
+    top: 9%; /* chừa mép rách phía trên */
+    bottom: 7%; /* chừa mép rách phía dưới */
+    right: 0;
+    width: clamp(240px, 31%, 420px);
+    padding: 1.75rem 1.25rem 1rem 1.5rem;
+    overflow: hidden;
+    background: rgba(20, 20, 20, 0.6);
+    color: #fff;
+}
+.about-feature--left .about-feature__panel {
+    left: 0;
+    right: auto;
+    background: none;
+}
+.about-feature--clear .about-feature__panel {
+    background: none;
+}
+
+.about-feature__title {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.1rem, 2vw, 1.7rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.about-feature__text {
+    margin: 0;
+    font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+    line-height: 1.7;
+}
+
+/* Laptop: ô chữ rộng rãi hơn */
+@media (min-width: 1200px) {
+    .about-feature__panel {
+        padding: min(8vw, 8rem) 2rem 2rem 3rem;
+    }
+    .about-feature--left .about-feature__panel,
+    .about-feature--clear .about-feature__panel {
+        padding: min(6vw, 5.5rem) 2.25rem 2rem 3.25rem;
+    }
+}

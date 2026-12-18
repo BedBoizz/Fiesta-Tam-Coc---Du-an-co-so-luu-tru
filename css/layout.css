@@ -1,0 +1,286 @@
+/* Header */
+.site-header {
+    position: relative;
+    z-index: 10; /* để mép rách đè lên banner bên dưới */
+    background: var(--paper) url("../assets/img/bg/paper-texture.png");
+}
+
+#carouselExample {
+    margin-top: -70px; /* số âm càng lớn, banner càng bị đè nhiều */
+}
+/* Mép rách phía dưới  */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -36px;
+    height: 50px;
+    background: url("../assets/img/bg/torn-bottom.png") center top / 100% 100%
+        no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Màu chữ menu (ghi đè biến của Bootstrap) */
+.navbar {
+    --bs-navbar-color: var(--ink);
+    --bs-navbar-hover-color: var(--ink);
+    --bs-navbar-active-color: var(--ink);
+}
+
+.navbar-brand {
+    position: relative;
+    left: -90px; /* dương: sang phải, âm: sang trái */
+    top: 10px; /* dương: xuống, âm: lên */
+}
+
+.navbar-brand img {
+    height: 89px;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    z-index: 0;
+    white-space: nowrap;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    background: none;
+}
+.navbar-nav .nav-link.active::before,
+.navbar-nav .nav-link:hover::before {
+    content: "";
+    position: absolute;
+    inset: -12px -10px; /* vệt cọ to hơn chữ, tràn lên xuống */
+    background: url("../assets/img/bg/brush-gold.png") center / 100% 100%
+        no-repeat;
+    z-index: -1;
+}
+
+.btn-book {
+    text-decoration: none;
+    color: var(--ink);
+    position: relative;
+    z-index: 0;
+    background: none;
+    white-space: nowrap; /* sửa lỗi xuống 2 dòng */
+}
+.btn-book::before {
+    content: "";
+    position: absolute;
+    inset: -16px -18px;
+    background: url("../assets/img/bg/brush-gold.png") center / 100% 100%
+        no-repeat;
+    z-index: -1;
+}
+
+/* Ô tìm kiếm */
+.header-search {
+    position: relative;
+    width: 100%;
+}
+.header-search__input {
+    width: 100%;
+    padding: 0.3rem 6rem 0.3rem 1.25rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 50rem;
+    background: transparent;
+    color: var(--ink);
+}
+.header-search__input::placeholder {
+    color: #555;
+}
+.header-search__input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.header-search__btn {
+    position: absolute;
+    top: 50%;
+    right: 0.9rem;
+    transform: translateY(-50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+/* Nút ngôn ngữ */
+.header-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.3rem 1.1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 50rem;
+    background: transparent;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.header-lang i {
+    font-size: 1.25rem;
+}
+/* Mũi tên tam giác đặc to hơn mặc định */
+.header-lang.dropdown-toggle::after {
+    margin-left: 0.4rem;
+    border-top: 0.5em solid;
+    border-right: 0.38em solid transparent;
+    border-left: 0.38em solid transparent;
+}
+.header-lang:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Footer */
+.footer {
+    position: relative;
+    z-index: 10; /* nằm trên khối Welcome */
+    margin-top: -30px; /* kéo lên; tăng số âm để đè nhiều hơn */
+    background: url("../assets/img/bg/footer-bg.png") center bottom / 100% 100%
+        no-repeat;
+}
+.footer a {
+    color: inherit;
+    text-decoration: none;
+}
+.footer a:hover {
+    color: var(--gold);
+}
+
+.footer-heading {
+    color: var(--gold);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+}
+.social-icon:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+}
+
+/* Điện thoại */
+@media (max-width: 992px) {
+    .navbar-brand {
+        transform: translate(0, 0);
+    }
+
+    .navbar-brand img {
+        height: 56px;
+    }
+    .offcanvas-body {
+        min-width: 0; /* cho phép khối menu co lại thay vì tràn */
+    }
+
+    .navbar-nav {
+        flex-wrap: nowrap;
+        gap: clamp(0.25rem, 1vw, 1.5rem);
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.6rem clamp(0.4rem, 0.8vw, 1.1rem);
+        font-size: clamp(0.8rem, 0.95vw, 1rem);
+        white-space: nowrap;
+        text-transform: uppercase;
+    }
+
+    .offcanvas-lg {
+        --bs-offcanvas-width: 300px;
+        --bs-offcanvas-bg: var(--paper);
+    }
+    .navbar-nav .nav-link {
+        padding: 0.8rem 0.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .header-search {
+        max-width: none;
+    }
+
+    #carouselExample {
+        margin-top: -30px;
+    }
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+        padding: 0 0.5rem;
+    }
+
+    .welcome {
+        padding: 50px 0;
+    }
+    .welcome__title {
+        font-size: 1.75rem;
+    }
+    .welcome__text {
+        margin-inline: 0; /* laptop: sát lề trái */
+        max-width: none; /* hoặc giữ 340px nếu muốn */
+        text-align: center; /* chỉ justify ở laptop nếu bạn thích */
+    }
+
+    /* Thẻ phòng không quá to khi xếp dọc */
+    .room-card {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+    .welcome {
+        padding: 90px 0;
+    }
+    .welcome__title {
+        font-size: 2.25rem;
+    }
+
+    .tours {
+        padding: 90px 0 110px;
+    }
+    .tour-card__title {
+        font-size: 0.95rem;
+    }
+
+    .food-services {
+        padding: 50px 0 60px;
+    }
+    .food-slider__title {
+        font-size: 1rem;
+        padding-right: 5rem;
+    }
+    .service-box {
+        min-height: 150px;
+        padding: 1rem 0.5rem;
+    }
+    .service-box img {
+        width: 48px;
+        height: 48px;
+    }
+    .service-box span {
+        font-size: 0.8rem;
+    }
+
+    .news {
+        padding: 90px 0 100px;
+    }
+    .news-item__img {
+        width: min(230px, 65vw);
+    }
+}

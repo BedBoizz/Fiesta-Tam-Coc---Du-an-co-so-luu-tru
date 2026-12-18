@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fiesta Tam Cốc Hostel & Pub</title>
+        <!-- Css bootstrap -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+            crossorigin="anonymous"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <!-- Css custom -->
+        <link rel="stylesheet" href="./css/base.css" />
+        <link rel="stylesheet" href="./css/layout.css" />
+        <link rel="stylesheet" href="./css/pages/accommodation.css" />
+    </head>
+    <body>
+        <div data-include="partials/header.html"></div>
+        <!-- Banner tiêu đề -->
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="section-title font-hanzel">accommodation</h1>
+            </div>
+        </section>
+
+        <main>
+            <section class="rooms">
+                <div class="container">
+                    <div class="rooms__box">
+                        <!-- Phòng đang hiển thị -->
+                        <article class="room-feature">
+                            <div class="room-feature__media">
+                                <img
+                                    src="assets/img/Accommodation/double-thumb.jpg"
+                                    alt="Phòng đôi (Double room)"
+                                />
+                            </div>
+                            <div class="room-feature__body">
+                                <h2 class="room-feature__title font-hanzel">
+                                    Double Room
+                                </h2>
+                                <p class="room-feature__text">
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Integer vel molestie nisl.
+                                    Duis ac mi leo. Mauris at convallis erat.
+                                    Aliquam interdum semper luctus. Aenean ex
+                                    tellus, gravida ut rutrum dignissim,
+                                    malesuada vitae nulla. Sed viverra, nisl
+                                    dapibus lobortis porttitor, risus risus
+                                    dictum risus, sed rhoncus orci urna
+                                    dignissim leo.
+                                </p>
+                                <a
+                                    href="room-double.html"
+                                    class="read-more font-hanzel"
+                                    >Read more</a
+                                >
+                            </div>
+                        </article>
+
+                        <!-- Danh sách phòng: mỗi ảnh là một liên kết sang trang riêng -->
+                        <nav class="room-thumbs" aria-label="Danh sách phòng">
+                            <a
+                                href="#"
+                                class="room-thumbs__arrow"
+                                aria-label="Phòng trước"
+                            >
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+
+                            <ul class="room-thumbs__list">
+                                <li>
+                                    <a
+                                        href="room-double.html"
+                                        class="room-thumb is-active"
+                                        aria-current="true"
+                                    >
+                                        <img
+                                            src="assets/img/Accommodation/double.jpg"
+                                            alt=""
+                                        />
+                                        <span class="room-thumb__text">
+                                            <strong
+                                                class="room-thumb__name font-hanzel"
+                                                >Double Room</strong
+                                            >
+                                        </span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="room-triple-3-bed.html"
+                                        class="room-thumb"
+                                    >
+                                        <img
+                                            src="assets/img/Accommodation/triple-2.jpg"
+                                            alt=""
+                                        />
+                                        <span class="room-thumb__text">
+                                            <strong
+                                                class="room-thumb__name font-hanzel"
+                                                >Triple Room</strong
+                                            >
+                                            <span class="room-thumb__sub"
+                                                >3 Bed</span
+                                            >
+                                        </span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="room-triple-2-bed.html"
+                                        class="room-thumb"
+                                    >
+                                        <img
+                                            src="assets/img/Accommodation/triple-2-2.jpg"
+                                            alt=""
+                                        />
+                                        <span class="room-thumb__text">
+                                            <strong
+                                                class="room-thumb__name font-hanzel"
+                                                >Triple Room</strong
+                                            >
+                                            <span class="room-thumb__sub"
+                                                >2 Bed</span
+                                            >
+                                        </span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="room-dorm.html" class="room-thumb">
+                                        <img
+                                            src="assets/img/Accommodation/triple-3.jpg"
+                                            alt=""
+                                        />
+                                        <span class="room-thumb__text">
+                                            <strong
+                                                class="room-thumb__name font-hanzel"
+                                                >Dorm Room</strong
+                                            >
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <a
+                                href="#"
+                                class="room-thumbs__arrow"
+                                aria-label="Phòng sau"
+                            >
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- footer -->
+        <div data-include="partials/footer.html"></div>
+
+        <!-- js bootstrap -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"
+        ></script>
+        <!-- js custom -->
+        <script src="js/include.js"></script>
+    </body>
+</html>

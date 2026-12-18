@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    <body>
+        <header class="site-header">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container pt-4">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="index.html">
+                        <img
+                            src="assets/img/logo/logo.png"
+                            alt="Cozynibi Hotel"
+                        />
+                    </a>
+
+                    <!-- Nút mở menu (chỉ hiện trên điện thoại/tablet) -->
+                    <button
+                        class="navbar-toggler border-0 fs-1 p-0"
+                        type="button"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#mainMenu"
+                        aria-controls="mainMenu"
+                        aria-label="Mở menu"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <!-- Menu: trên laptop là thanh ngang, trên điện thoại là ô trượt ra -->
+                    <div
+                        class="offcanvas-lg offcanvas-end"
+                        tabindex="-1"
+                        id="mainMenu"
+                        aria-labelledby="mainMenuLabel"
+                    >
+                        <div class="offcanvas-header">
+                            <h5
+                                class="offcanvas-title font-hanzel"
+                                id="mainMenuLabel"
+                            >
+                                Cozynibi Hotel
+                            </h5>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="offcanvas"
+                                data-bs-target="#mainMenu"
+                                aria-label="Đóng"
+                            ></button>
+                        </div>
+
+                        <div
+                            class="offcanvas-body ms-lg-auto d-lg-flex flex-lg-column align-items-lg-end gap-lg-3"
+                        >
+                            <!-- Hàng trên: Search, ngôn ngữ, Book a room -->
+                            <div
+                                class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mb-4 mb-lg-0"
+                            >
+                                <!-- Ô tìm kiếm -->
+                                <form class="header-search" role="search">
+                                    <input
+                                        type="search"
+                                        class="header-search__input"
+                                        placeholder="Search"
+                                        aria-label="Search"
+                                    />
+                                    <button
+                                        type="submit"
+                                        class="header-search__btn"
+                                        aria-label="Tìm kiếm"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </form>
+
+                                <!-- Chọn ngôn ngữ -->
+                                <div class="dropdown">
+                                    <button
+                                        class="header-lang dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                    >
+                                        <i class="bi bi-globe2"></i> Viet Nam
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="#"
+                                                >Viet Nam</a
+                                            >
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="#"
+                                                >English</a
+                                            >
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <a
+                                    href="booking.html"
+                                    class="btn-book text-center fw-bold ms-3"
+                                    >BOOK A ROOM</a
+                                >
+                            </div>
+
+                            <!-- Hàng dưới: menu chính -->
+                            <ul
+                                class="navbar-nav gap-5 fw-bold gap-lg-1 gap-xl-3 gap-xxl-5"
+                            >
+                                <li class="nav-item">
+                                    <a
+                                        class="nav-link active"
+                                        aria-current="page"
+                                        href="index.html"
+                                        >Home</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="about-us.html"
+                                        >ABOUT US</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a
+                                        class="nav-link"
+                                        href="accommodation.html"
+                                        >ACCOMMODATION</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="menu.html"
+                                        >MENU</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="tour.html"
+                                        >TOUR TRAVEL</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="service.html"
+                                        >SERVICE</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="news.html"
+                                        >NEWS</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="gallery.html"
+                                        >GALLERY</a
+                                    >
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="contact.html"
+                                        >CONTACT</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    </body>
+</html>
