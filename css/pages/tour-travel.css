@@ -1,0 +1,245 @@
+/* ===== PageHero: banner đầu trang con ===== */
+.page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 70px 0 90px; /* 90px đáy chừa chỗ cho dải vàng rách trong ảnh */
+    background: url("../../assets/img/Tours/banner-2.jpg") center bottom / cover
+        no-repeat;
+    color: #fff;
+}
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: 50.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Laptop: ảnh hiện đủ, không cắt mép rách ở đáy */
+@media (min-width: 992px) {
+    .page-hero {
+        min-height: calc(
+            100vw * 0.27
+        ); /* 0.27 = cao ÷ rộng của ảnh hero, chỉnh theo ảnh thật */
+        background-size: 100% auto;
+        padding: 0;
+    }
+    .page-hero .section-title {
+        margin: 0 auto;
+        transform: translateY(-1.5rem); /* đẩy chữ lên trên dải vàng đáy */
+    }
+}
+
+/* Mép giấy rách ở đầu khối, đè lên ảnh phía trên */
+.torn-paper-top {
+    --torn-h: clamp(24px, 3.2vw, 44px);
+    position: relative;
+    z-index: 2; /* nằm trên banner */
+}
+.torn-paper-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--torn-h) * -1); /* kéo lên đè vào banner */
+    height: var(--torn-h);
+    background: url("../../assets/img/Accommodation-2/torn-top-paper.png")
+        center bottom / 100% 100% no-repeat;
+
+    pointer-events: none;
+}
+
+/* ===== Trang Tour ===== */
+.tour-page {
+    padding: clamp(40px, 5vw, 40px) 0 clamp(50px, 6vw, 90px);
+    background: var(--paper) url("../../assets/img/Background.png");
+    color: var(--ink);
+}
+
+.tour-page__intro {
+    max-width: 100%;
+    margin: 0 auto clamp(2rem, 3vw, 2.5rem);
+    font-size: var(--fs-body, 0.9375rem);
+    line-height: 1.75;
+    text-align: center;
+}
+
+.section-title__tour {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: 29px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title__tour::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 20px;
+    margin: -1rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Tiêu đề đen: dùng lại .section-title, chỉ đổi màu chữ */
+.section-title--dark {
+    color: var(--ink);
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.tour-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ----- Thẻ tour ----- */
+.tour-item {
+    position: relative;
+    display: block;
+    aspect-ratio: 451 / 262;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+}
+.tour-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+.tour-item::before {
+    /* lớp tối phủ lên ảnh */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.38);
+    transition: background 0.3s;
+}
+.tour-item::after {
+    /* khung viền trắng thô là ảnh */
+    content: "";
+    position: absolute;
+    inset: 20px;
+    z-index: 2;
+    background: url("../../assets/img/tour-frame.png") center / 100% 100%
+        no-repeat;
+    pointer-events: none;
+}
+
+.tour-item__content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12% 12%; /* giữ chữ nằm trong khung viền */
+    text-align: center;
+}
+.tour-item__title {
+    font-size: clamp(0.95rem, 1.5vw, var(--fs-lg, 1.125rem));
+    font-weight: 400;
+    line-height: 1.35;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Dấu cộng vàng: ẩn, hiện khi di chuột hoặc bấm Tab; đẩy tiêu đề lên trên */
+.tour-item__plus {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1.6rem;
+    opacity: 0;
+    transition:
+        height 0.3s,
+        margin-top 0.3s,
+        opacity 0.3s;
+}
+.tour-item:hover .tour-item__plus,
+.tour-item:focus-visible .tour-item__plus {
+    height: 48px;
+    margin-top: 1rem;
+    opacity: 1;
+}
+.tour-item:hover img {
+    transform: scale(1.05);
+}
+.tour-item:hover::before {
+    background: rgba(0, 0, 0, 0.5);
+}
+.tour-item:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Thiết bị cảm ứng không có hover: luôn hiện dấu cộng */
+@media (hover: none) {
+    .tour-item__plus {
+        height: 40px;
+        width: 40px;
+        margin-top: 0.75rem;
+        opacity: 1;
+    }
+}
+
+/* Trang cuối: khoảng cách tới phân trang */
+.tour-page .pager {
+    margin-top: clamp(20px, 4vw, 20px);
+}
+
+/* ===== Phân trang ===== */
+.pager ul {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pager a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: url("../../assets/img/pager-btn.png") center / 100% 100%
+        no-repeat;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.pager a:hover {
+    transform: translateY(-2px);
+    background-image: url("../../assets/img/pager-btn-active.png");
+}
+
+.pager a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}

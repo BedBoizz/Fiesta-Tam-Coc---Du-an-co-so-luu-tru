@@ -1,0 +1,341 @@
+/* ===== PageHero: banner đầu trang con ===== */
+.page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 70px 0 90px; /* 90px đáy chừa chỗ cho dải vàng rách trong ảnh */
+    background: url("../../assets/img/Accommodation/Banner.png") center bottom /
+        cover no-repeat;
+    color: #fff;
+}
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: 50.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Laptop: ảnh hiện đủ, không cắt mép rách ở đáy */
+@media (min-width: 992px) {
+    .page-hero {
+        min-height: calc(
+            100vw * 0.27
+        ); /* 0.27 = cao ÷ rộng của ảnh hero, chỉnh theo ảnh thật */
+        background-size: 100% auto;
+        padding: 0;
+    }
+    .page-hero .section-title {
+        margin: 0 auto;
+        transform: translateY(-1.5rem); /* đẩy chữ lên trên dải vàng đáy */
+    }
+}
+
+/* Mép giấy rách ở đầu khối, đè lên ảnh phía trên */
+.torn-paper-top {
+    --torn-h: clamp(24px, 3.2vw, 44px);
+    position: relative;
+    z-index: 2; /* nằm trên banner */
+}
+.torn-paper-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--torn-h) * -1); /* kéo lên đè vào banner */
+    height: var(--torn-h);
+    background: url("../../assets/img/Accommodation-2/torn-top-paper.png")
+        center bottom / 100% 100% no-repeat;
+
+    pointer-events: none;
+}
+
+/* ===== Chi tiết phòng ===== */
+.room-detail {
+    padding: clamp(10px, 5vw, 10px) 0 clamp(40px, 7vw, 40px);
+    background: var(--paper)
+        url("../../assets/img/Accommodation-2/Background.png");
+    color: var(--ink);
+}
+
+/* Tiêu đề trái, vệt cọ vàng là ảnh nằm dưới chữ đầu */
+.room-detail__title {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+.room-detail__title::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: -8px;
+    z-index: -1;
+    width: 65%;
+    height: 16px;
+    background: url("../../assets/img/bg/brush-gold.png") left center / 100%
+        100% no-repeat;
+}
+
+/* ----- Thư viện ảnh ----- */
+.room-gallery .carousel-item img {
+    aspect-ratio: 665 / 402;
+    object-fit: cover;
+}
+/* Nút chỉ vị trí đổi thành ảnh nhỏ */
+.room-gallery .carousel-indicators {
+    margin-bottom: 0.9rem;
+    gap: 10px;
+}
+.room-gallery .carousel-indicators [data-bs-target] {
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 2px;
+    border: 2px solid transparent;
+    background: transparent;
+    text-indent: 0;
+    opacity: 1;
+}
+.room-gallery .carousel-indicators img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.room-gallery .carousel-indicators .active {
+    border-color: var(--gold);
+}
+
+/* ----- Thông số ----- */
+.room-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0.5rem;
+    margin: 0;
+    padding: 1.25rem 0.5rem;
+    list-style: none;
+    border: 1px solid #ddd; /* đường mảnh thường, không phải viền thô */
+    border-top: 0;
+    background: #fff;
+}
+.room-stats li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: var(--fs-sm, 0.875rem);
+}
+.room-stats img {
+    height: 40px;
+    width: auto;
+}
+
+.room-desc {
+    margin: 2rem 0;
+    font-size: var(--fs-body, 0.9375rem);
+    line-height: 1.8;
+}
+
+/* ----- Tiện nghi ----- */
+.room-equip__title {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid #ccc;
+    font-size: var(--fs-md, 1rem);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.room-equip {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    column-count: 1;
+    column-gap: 2rem;
+}
+.room-equip li {
+    break-inside: avoid;
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--fs-body, 0.9375rem);
+}
+.room-equip i {
+    color: var(--gold);
+}
+
+/* ----- Form đặt phòng: khung là ảnh ----- */
+.booking {
+    padding: 1.6rem 1.35rem;
+    background:
+        url("../../assets/img/Accommodation-2/booking-frame.png") center / 100%
+            100% no-repeat,
+        var(--gold);
+}
+.booking__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+.field {
+    position: relative;
+    display: block;
+    margin: 0;
+}
+.field--wide {
+    grid-column: 1 / -1;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 40px;
+    padding: 0 2rem 0 0.7rem;
+    border: 0;
+    border-radius: 0;
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm, 0.875rem);
+    text-transform: uppercase;
+}
+.field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%231d1d1b'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 11px;
+}
+.field input:focus,
+.field select:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 0;
+}
+
+/* Ô ngày: chữ gợi ý hiện khi chưa chọn, bấm vào đâu cũng mở lịch */
+.field__ph {
+    position: absolute;
+    top: 50%;
+    left: 0.7rem;
+    transform: translateY(-50%);
+    font-size: var(--fs-sm, 0.875rem);
+    text-transform: uppercase;
+    pointer-events: none;
+}
+.field input:valid ~ .field__ph,
+.field input:focus ~ .field__ph {
+    display: none;
+}
+.field input:invalid:not(:focus)::-webkit-datetime-edit {
+    color: transparent;
+}
+.field input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.field .bi {
+    position: absolute;
+    top: 50%;
+    right: 0.7rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.booking__btn {
+    grid-column: 1 / -1;
+    height: 42px;
+    margin-top: 0.35rem;
+    border: 0;
+    background: #3d3523;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: filter 0.2s;
+}
+.booking__btn:hover {
+    filter: brightness(1.2);
+}
+
+/* ----- Phòng khác ----- */
+.other-title {
+    margin: 2rem 0 1rem;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+.other-rooms {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.other-room {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: url("../../assets/img/Accommodation-2/room-card-frame.png")
+        center / 100% 100% no-repeat;
+    color: var(--ink);
+    text-decoration: none;
+}
+.other-room img {
+    flex: none;
+    width: 108px;
+    aspect-ratio: 108 / 76;
+    object-fit: cover;
+}
+.other-room strong {
+    display: block;
+    font-size: var(--fs-lg, 1.125rem);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+.other-room small {
+    display: block;
+    font-size: var(--fs-body, 0.9375rem);
+    text-transform: uppercase;
+}
+.other-room:hover strong {
+    color: #b8922a;
+}
+
+/* ----- Màn hình lớn hơn ----- */
+@media (min-width: 576px) {
+    .room-equip {
+        column-count: 2;
+    }
+}
+@media (min-width: 768px) {
+    .room-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (min-width: 992px) {
+    .room-gallery .carousel-indicators [data-bs-target] {
+        width: 42px;
+        height: 42px;
+    }
+}

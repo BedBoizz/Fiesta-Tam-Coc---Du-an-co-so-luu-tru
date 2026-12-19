@@ -42,9 +42,28 @@
     }
 }
 
+/* Mép giấy rách ở đầu khối, đè lên ảnh phía trên */
+.torn-paper-top {
+    --torn-h: clamp(24px, 3.2vw, 44px);
+    position: relative;
+    z-index: 2; /* nằm trên banner */
+}
+.torn-paper-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--torn-h) * -1); /* kéo lên đè vào banner */
+    height: var(--torn-h);
+    background: url("../../assets/img/Accommodation-2/torn-top-paper.png")
+        center bottom / 100% 100% no-repeat;
+
+    pointer-events: none;
+}
+
 /* ===== Accommodation ===== */
 .rooms {
-    padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px);
+    padding: clamp(40px, 6vw, 40px) 0 clamp(60px, 8vw, 120px);
     background: var(--paper) url("../../assets/img/Accommodation/bg.png");
     color: var(--ink);
 }

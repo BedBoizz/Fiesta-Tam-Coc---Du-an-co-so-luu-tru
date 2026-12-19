@@ -1,0 +1,157 @@
+/* ===== PageHero: banner đầu trang con ===== */
+.page-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 70px 0 90px; /* 90px đáy chừa chỗ cho dải vàng rách trong ảnh */
+    background: url("../../assets/img/Menu/banner.png") center bottom / cover
+        no-repeat;
+    color: #fff;
+}
+.section-title {
+    display: table;
+    margin: 0 auto 2.5rem;
+    font-size: 50.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: calc(100% + 40px);
+    height: 12px;
+    margin: 0.4rem -15px 0;
+    background: url("../../assets/img/torn-gold-bottom.png") center / 100% 100%
+        no-repeat;
+}
+
+/* Laptop: ảnh hiện đủ, không cắt mép rách ở đáy */
+@media (min-width: 992px) {
+    .page-hero {
+        min-height: calc(
+            100vw * 0.27
+        ); /* 0.27 = cao ÷ rộng của ảnh hero, chỉnh theo ảnh thật */
+        background-size: 100% auto;
+        padding: 0;
+    }
+    .page-hero .section-title {
+        margin: 0 auto;
+        transform: translateY(-1.5rem); /* đẩy chữ lên trên dải vàng đáy */
+    }
+}
+
+/* Mép giấy rách ở đầu khối, đè lên ảnh phía trên */
+.torn-paper-top {
+    --torn-h: clamp(24px, 3.2vw, 44px);
+    position: relative;
+    z-index: 2; /* nằm trên banner */
+}
+.torn-paper-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--torn-h) * -1); /* kéo lên đè vào banner */
+    height: var(--torn-h);
+    background: url("../../assets/img/Accommodation-2/torn-top-paper.png")
+        center bottom / 100% 100% no-repeat;
+
+    pointer-events: none;
+}
+
+/* ===== Menu ===== */
+.menu-page {
+    padding: clamp(40px, 5vw, 80px) 0 clamp(60px, 7vw, 110px);
+    background: var(--paper) url("../../assets/img/Background.png");
+    color: var(--ink);
+}
+
+.menu-grid {
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Thẻ món: ảnh + khung viền ảnh phủ lên trên */
+.food-card {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 445 / 310;
+    overflow: hidden;
+}
+.food-card img {
+    position: absolute;
+    inset: 4px; /* chừa chỗ cho khung viền */
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: cover;
+}
+.food-card::after {
+    /* khung viền vàng thô là ảnh */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../assets/img/food-frame.png") center / 100% 100%
+        no-repeat;
+    pointer-events: none;
+}
+
+/* Thanh tên món nằm dưới đáy ảnh */
+.food-card figcaption {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    z-index: 1;
+    padding: 0.85rem 1.25rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: var(--fs-md, 1rem);
+}
+
+.food-card img {
+    transition: transform 0.4s;
+}
+
+/* .food-card:hover img {
+    transform: scale(1.05); 
+}  */
+
+/* Chừa khoảng giữa lưới và phân trang */
+.menu-page .pager {
+    margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* ===== Phân trang ===== */
+.pager ul {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pager a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: url("../../assets/img/pager-btn.png") center / 100% 100%
+        no-repeat;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+.pager a:hover {
+    transform: translateY(-2px);
+    background-image: url("../../assets/img/pager-btn-active.png");
+}
+
+.pager a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}

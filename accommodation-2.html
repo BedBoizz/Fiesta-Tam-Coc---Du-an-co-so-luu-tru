@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fiesta Tam Cốc Hostel & Pub</title>
+        <!-- Css bootstrap -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+            crossorigin="anonymous"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <!-- Css custom -->
+        <link rel="stylesheet" href="./css/base.css" />
+        <link rel="stylesheet" href="./css/layout.css" />
+        <link rel="stylesheet" href="./css/pages/accommodation-2.css" />
+    </head>
+    <body>
+        <div data-include="partials/header.html"></div>
+
+        <!-- Banner tiêu đề -->
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="section-title font-hanzel">accommodation</h1>
+            </div>
+        </section>
+
+        <main class="room-detail torn-paper-top"></main>
+
+        <main class="room-detail">
+            <div class="container mb-5">
+                <h2 class="room-detail__title font-hanzel">Double Room</h2>
+
+                <div class="row g-4 g-xl-5">
+                    <!-- ===== Cột trái ===== -->
+                    <div class="col-12 col-lg-8">
+                        <!-- Thư viện ảnh -->
+                        <div
+                            id="roomGallery"
+                            class="carousel slide room-gallery"
+                            data-bs-ride="false"
+                        >
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img
+                                        src="assets/img/Accommodation-2/double-thumb.jpg"
+                                        class="d-block w-100"
+                                        alt="Phòng đôi: góc nhìn chung"
+                                    />
+                                </div>
+                                <div class="carousel-item">
+                                    <img
+                                        src="assets/img/Room/detail/double-2.jpg"
+                                        class="d-block w-100"
+                                        alt="Phòng đôi: giường ngủ"
+                                    />
+                                </div>
+                                <div class="carousel-item">
+                                    <img
+                                        src="assets/img/Room/detail/double-3.jpg"
+                                        class="d-block w-100"
+                                        alt="Phòng đôi: khu làm việc"
+                                    />
+                                </div>
+                            </div>
+                            <div class="carousel-indicators">
+                                <button
+                                    type="button"
+                                    data-bs-target="#roomGallery"
+                                    data-bs-slide-to="0"
+                                    class="active"
+                                    aria-current="true"
+                                    aria-label="Ảnh 1"
+                                >
+                                    <img
+                                        src="assets/img/Accommodation-2/double.jpg"
+                                        alt=""
+                                    />
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bs-target="#roomGallery"
+                                    data-bs-slide-to="1"
+                                    aria-label="Ảnh 2"
+                                >
+                                    <img
+                                        src="assets/img/Accommodation-2/triple-2.jpg"
+                                        alt=""
+                                    />
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bs-target="#roomGallery"
+                                    data-bs-slide-to="2"
+                                    aria-label="Ảnh 3"
+                                >
+                                    <img
+                                        src="assets/img/Accommodation-2/triple-3.jpg"
+                                        alt=""
+                                    />
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thông số -->
+                        <ul class="room-stats">
+                            <li>
+                                <img
+                                    src="assets/img/Accommodation-2/icons/icon-area.png"
+                                    alt=""
+                                /><span>Room: 18m2</span>
+                            </li>
+                            <li>
+                                <img
+                                    src="assets/img/Accommodation-2/icons/icon-bed.png"
+                                    alt=""
+                                /><span>High: 3.50</span>
+                            </li>
+                            <li>
+                                <img
+                                    src="assets/img/Accommodation-2/icons/icon-height.png"
+                                    alt=""
+                                /><span>Bed size: 1.1 * 2.0m</span>
+                            </li>
+                            <li>
+                                <img
+                                    src="assets/img/Accommodation-2/icons/icon-price.png"
+                                    alt=""
+                                /><span>Room rates: 600.000</span>
+                            </li>
+                        </ul>
+
+                        <p class="room-desc">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing
+                            elit. Integer vel molestie nisl. Duis ac mi leo.
+                            Mauris at convallis erat. Aliquam interdum semper
+                            luctus. Aenean ex tellus, gravida ut rutrum
+                            dignissim, malesuada vitae nulla. Sed viverra, nisl
+                            dapibus lobortis porttitor, risus risus dictum
+                            risus, sed rhoncus orci urna dignissim leo. Cras id
+                            nunc nulla. Aliquam a tortor fermentum, finibus elit
+                            ac, dictum purus.
+                        </p>
+
+                        <!-- Tiện nghi -->
+                        <h3 class="room-equip__title">
+                            Double rooms equipment
+                        </h3>
+                        <ul class="room-equip">
+                            <li>
+                                <i class="bi bi-check-lg"></i>Free wifi -
+                                internet access
+                            </li>
+                            <li><i class="bi bi-check-lg"></i>Room phone</li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Air-conditional
+                            </li>
+                            <li><i class="bi bi-check-lg"></i>Swimming pool</li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Room ammenities
+                            </li>
+                            <li><i class="bi bi-check-lg"></i>Cable TV</li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>High quality satin
+                                cotton bedding
+                            </li>
+                            <li><i class="bi bi-check-lg"></i>Kettle</li>
+                            <li><i class="bi bi-check-lg"></i>Work desk</li>
+                            <li><i class="bi bi-check-lg"></i>Minibar</li>
+                            <li><i class="bi bi-check-lg"></i>Tea-coffee</li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Cupboard clothes
+                            </li>
+                            <li><i class="bi bi-check-lg"></i>Hair dryer</li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Modern bathroom
+                                equipment
+                            </li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Room service
+                                (surcharge)
+                            </li>
+                            <li>
+                                <i class="bi bi-check-lg"></i>Iron - iron (upon
+                                request)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ===== Cột phải ===== -->
+                    <aside class="col-12 col-lg-4">
+                        <!-- Form đặt phòng -->
+                        <form class="booking" action="#" method="get">
+                            <div class="booking__grid">
+                                <label class="field">
+                                    <input
+                                        type="date"
+                                        name="checkin"
+                                        required
+                                        aria-label="Check in"
+                                    />
+                                    <span class="field__ph">Check in</span>
+                                    <i class="bi bi-calendar4"></i>
+                                </label>
+                                <label class="field">
+                                    <input
+                                        type="date"
+                                        name="checkout"
+                                        required
+                                        aria-label="Check out"
+                                    />
+                                    <span class="field__ph">Check out</span>
+                                    <i class="bi bi-calendar4"></i>
+                                </label>
+
+                                <label class="field">
+                                    <select
+                                        name="adults"
+                                        required
+                                        aria-label="Adults"
+                                    >
+                                        <option
+                                            value=""
+                                            selected
+                                            disabled
+                                            hidden
+                                        >
+                                            Adults
+                                        </option>
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <select
+                                        name="children"
+                                        aria-label="Children"
+                                    >
+                                        <option
+                                            value=""
+                                            selected
+                                            disabled
+                                            hidden
+                                        >
+                                            Children
+                                        </option>
+                                        <option>0</option>
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                    </select>
+                                </label>
+
+                                <label class="field field--wide">
+                                    <select
+                                        name="room"
+                                        required
+                                        aria-label="Room"
+                                    >
+                                        <option
+                                            value=""
+                                            selected
+                                            disabled
+                                            hidden
+                                        >
+                                            Room
+                                        </option>
+                                        <option>Double Room</option>
+                                        <option>Triple Room - 3 Bed</option>
+                                        <option>Triple Room - 2 Bed</option>
+                                        <option>Dorm Room</option>
+                                    </select>
+                                </label>
+
+                                <button type="submit" class="booking__btn">
+                                    Book now
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Phòng khác -->
+                        <h3 class="other-title font-hanzel">Other room</h3>
+                        <ul class="other-rooms">
+                            <li>
+                                <a
+                                    href="room-triple-3-bed.html"
+                                    class="other-room"
+                                >
+                                    <img
+                                        src="assets/img/Accommodation-2/triple-2.jpg"
+                                        alt=""
+                                    />
+                                    <span>
+                                        <strong class="font-hanzel"
+                                            >Triple Room</strong
+                                        >
+                                        <small>3 Bed</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="room-triple-2-bed.html"
+                                    class="other-room"
+                                >
+                                    <img
+                                        src="assets/img/Accommodation-2/triple-2-2.jpg"
+                                        alt=""
+                                    />
+                                    <span>
+                                        <strong class="font-hanzel"
+                                            >Triple Room</strong
+                                        >
+                                        <small>2 Bed</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="room-dorm.html" class="other-room">
+                                    <img
+                                        src="assets/img/Accommodation-2/triple-3.jpg"
+                                        alt=""
+                                    />
+                                    <span>
+                                        <strong class="font-hanzel"
+                                            >Dorm Room</strong
+                                        >
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </main>
+        <!-- footer -->
+        <div data-include="partials/footer.html"></div>
+
+        <!-- js bootstrap -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"
+        ></script>
+        <!-- js custom -->
+        <script src="js/include.js"></script>
+    </body>
+</html>

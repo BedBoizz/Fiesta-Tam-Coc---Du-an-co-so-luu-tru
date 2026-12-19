@@ -24,6 +24,18 @@
     --ink: #1d1d1b;
     --paper: #f8f7f4;
     --bs-body-font-family: "Open Sans", system-ui, sans-serif;
+    /* Cỡ chữ lấy từ file thiết kế: sửa số cho khớp */
+    --fs-sm: 0.875rem; /* 14px: chú thích, nhãn nhỏ */
+    --fs-body: 0.9375rem; /* 15px: đoạn văn thường */
+    --fs-md: 1rem; /* 16px: menu, nút */
+    --fs-lg: 1.125rem; /* 18px */
+    --fs-h3: 1.25rem; /* 20px: tiêu đề nhỏ */
+    --fs-h2: 1.75rem; /* 28px: tiêu đề khối */
+    --fs-h1: 2.25rem; /* 36px: tiêu đề trang */
+
+    /* Chữ mặc định của cả trang (ghi đè biến của Bootstrap) */
+    --bs-body-font-size: var(--fs-body);
+    --bs-body-line-height: 1.8;
 }
 
 /* Font phụ: chỉ dùng khi gắn class */
